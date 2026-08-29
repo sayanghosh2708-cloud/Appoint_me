@@ -120,7 +120,7 @@ if (btn) {
     }
 
     try {
-      const res = await fetch('http://localhost:3000/submit-form', {
+        const res = await fetch('https://appoint-me-pt97.onrender.com/submit-form', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)
