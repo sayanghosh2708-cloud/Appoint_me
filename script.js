@@ -1,6 +1,6 @@
 // Typewriter style for heading
 
-const text = "APPOINT Mr. Sayan Ghosh";
+const text = "Invite Mr. Sayan Ghosh";
 const el = document.getElementById("heading");
 
 let i = 0;
@@ -61,10 +61,54 @@ function typewriterPlaceholder(el, text, typeSpeed = 80, eraseSpeed = 40, pauseA
 }
 
 typewriterPlaceholder(document.getElementById("name-input"), "Your name...");
-typewriterPlaceholder(document.getElementById("place-input"), "Enter place name...");
+typewriterPlaceholder(document.getElementById("place-input"), "Enter meeting place...");
 
 
-// Submit button: arrow flight + confetti burst
+// --- Card flip logic ---
+
+const cardFlip = document.getElementById('cardFlip');
+const cardFront = document.querySelector('.card-front');
+const cardBack = document.querySelector('.card-back');
+const againBtn = document.getElementById('againBtn');
+
+// Since both faces are stacked with position:absolute, the container
+// needs an explicit height — otherwise it collapses to 0.
+function syncCardHeight() {
+  if (!cardFlip || !cardFront || !cardBack) return;
+  const h = Math.max(cardFront.scrollHeight, cardBack.scrollHeight);
+  cardFlip.style.height = h + 'px';
+}
+
+window.addEventListener('load', syncCardHeight);
+window.addEventListener('resize', syncCardHeight);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(syncCardHeight);
+}
+// Run once immediately too, in case 'load' already fired before this ran.
+syncCardHeight();
+
+function flipToBack() {
+  if (cardFlip) cardFlip.classList.add('flipped');
+}
+
+function flipToFront() {
+  if (cardFlip) cardFlip.classList.remove('flipped');
+}
+
+if (againBtn) {
+  againBtn.addEventListener('click', () => {
+    flipToFront();
+    // Reset the form for a fresh invite
+    document.getElementById('name-input').value = '';
+    document.getElementById('place-input').value = '';
+    document.querySelector('select.inputs').value = '';
+    document.getElementById('date_fix').value = '';
+    document.getElementById('time_fix').value = '';
+  });
+}
+
+
+// Submit button: arrow flight + confetti burst + card flip
 
 const btn = document.getElementById('sendBtn');
 const confettiColors = ['#FF5FA2', '#FFD23F', '#4FC3F7', '#4ECB8C', '#9B7EDE'];
@@ -126,7 +170,10 @@ if (btn) {
         body: JSON.stringify(data)
       });
       const result = await res.json();
-      if (!result.success) {
+      if (result.success) {
+        // Give the confetti/arrow a beat before flipping the card over
+        setTimeout(flipToBack, 400);
+      } else {
         alert('Something went wrong, try again!');
       }
     } catch (err) {

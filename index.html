@@ -11,41 +11,58 @@
 
 <body class="cyber-pattern">
 
-    <div class="main_data">
+    <div class="scene">
+      <div class="card-flip" id="cardFlip">
 
-        <h3 id="heading">APPOINT Mr. Sayan Ghosh</h3>
+        <!-- FRONT: the original invitation form -->
+        <div class="card-face card-front main_data">
 
-        <input type="text" id="name-input" class="inputs">
+            <h3 id="heading">APPOINT Mr. Sayan Ghosh</h3>
 
-        <input type="text" id="place-input" class="inputs">
+            <input type="text" id="name-input" class="inputs">
 
-        <select class="inputs">
-            <option value="">Choose purpose...</option>
-            <option value="Mood Freshing">Mood Freshing</option>
-            <option value="Planning">Planning</option>
-            <option value="Dating">Dating</option>
-            <option value="Dinner">Dinner</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Emni">Emni</option>
-            <option value="Secret">Secret</option>
-        </select>
+            <input type="text" id="place-input" class="inputs">
 
-        <input type="date" class="inputs" id="date_fix">
+            <select class="inputs">
+                <option value="">Choose purpose...</option>
+                <option value="Mood Freshing">Mood Freshing</option>
+                <option value="Planning">Planning</option>
+                <option value="Dating">Dating</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Time pass">Time pass</option>
+                <option value="Puja">Puja</option>
+                <option value="Emni">Emni</option>
+                <option value="Secret">Secret</option>
+            </select>
 
-        <input type="time" class="inputs" id="time_fix">
+            <input type="date" class="inputs" id="date_fix">
 
-        <button class="btn-submit-glass" id="sendBtn" type="submit">
-          <span>Send it</span>
-          <i>
-            <svg viewBox="0 0 512 512">
-              <path
-                fill="currentColor"
-                d="M473 39.05a24 24 0 0 0-25.5-5.46L47.47 185h-.08a24 24 0 0 0 1 45.16l.41.13l137.3 58.63a16 16 0 0 0 15.54-3.59L422 80a7.07 7.07 0 0 1 10 10L226.66 310.26a16 16 0 0 0-3.59 15.54l58.65 137.38c.06.2.12.38.19.57c3.2 9.27 11.3 15.81 21.09 16.25h1a24.63 24.63 0 0 0 23-15.46L478.39 64.62A24 24 0 0 0 473 39.05"
-              ></path>
-            </svg>
-          </i>
-        </button>
+            <input type="time" class="inputs" id="time_fix">
 
+            <button class="btn-submit-glass" id="sendBtn" type="submit">
+              <span>Send it</span>
+              <i>
+                <svg viewBox="0 0 512 512">
+                  <path
+                    fill="currentColor"
+                    d="M473 39.05a24 24 0 0 0-25.5-5.46L47.47 185h-.08a24 24 0 0 0 1 45.16l.41.13l137.3 58.63a16 16 0 0 0 15.54-3.59L422 80a7.07 7.07 0 0 1 10 10L226.66 310.26a16 16 0 0 0-3.59 15.54l58.65 137.38c.06.2.12.38.19.57c3.2 9.27 11.3 15.81 21.09 16.25h1a24.63 24.63 0 0 0 23-15.46L478.39 64.62A24 24 0 0 0 473 39.05"
+                  ></path>
+                </svg>
+              </i>
+            </button>
+
+        </div>
+
+        <!-- BACK: shown after a successful send -->
+        <div class="card-face card-back">
+          <div class="stamp">&#10003;</div>
+          <h3 class="back-heading">Your invitation is sent to<br>Sayan Ghosh</h3>
+          <p class="back-quote">&ldquo;Thank you for invite me&rdquo;<br><span class="signature">&mdash; Sayan</span></p>
+          <button class="btn-again" id="againBtn" type="button">Send another</button>
+        </div>
+
+      </div>
     </div>
 
     <script src="script.js"></script>
